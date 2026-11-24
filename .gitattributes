@@ -1,0 +1,2 @@
+# Render generated PDFs as binary assets in Git diffs.
+*.pdf binary

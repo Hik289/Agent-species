@@ -6,27 +6,33 @@
     <a href="#reproduce"><img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB.svg"></a>
     <a href="#reproduce"><img alt="Check the saved results" src="https://img.shields.io/badge/Reproduce-Offline-3776AB.svg"></a>
   </p>
-  <p><strong>Planning Once, Acting Repeatedly</strong><br>
-  Using different models for planning and action</p>
+  <p><strong>Agent Evolution and Model Roles</strong><br>
+  Testing how agent parts work together</p>
 </div>
 
 <p align="center">
-  <img src="figures/intuition.png" width="96%" alt="Opus writes a plan at the start of a task. GPT-sol follows it, takes actions, and uses feedback to decide what to do next. The example shows an agent finding, washing, and storing an apple.">
+  <img src="figures/combined_overview_vector_text.png" width="96%" alt="Population evolution, module exchange under soft and strict interface rules, offspring evaluation, and compatibility analysis. Colors show which parent contributed each part.">
+</p>
+<p align="center">
+  <a href="figures/combined_overview_vector_text.pdf">PDF with vector labels</a> ·
+  <a href="figures/combined_overview_vector_text.svg">Editable SVG</a>
 </p>
 
 ## Overview
 
-Agent Species studies how to combine language models in an agent. One model writes a plan at the start of a task. Another model follows the plan, takes actions, and uses feedback to decide what to do next.
-
-The planner runs once, while the executor makes repeated calls. We test how the choice of model for each role affects task success and the cost of model calls. The comparisons include pairs from different model families, pairs that use the same model, and agents that use a single model throughout. All follow the same task rules and budgets. The tasks come from ALFWorld, a text environment for household activities. [ALFWorld](https://alfworld.github.io/)
+Agent Species studies how agent parts work together. We examine module exchange in evolving populations and model assignments in a fixed workflow for planning and execution.
 
 ## Agent populations
 
-We also study agents built from connected parts. Two parent agents pass some of their parts to a new agent. Each connection has a required data type. Under strict checking, matching types allow the new agent to run. A mismatch blocks it.
+We evolve agents built from connected modules, exchange parts between parents, and evaluate the new agents on tasks. Soft messages may remain usable after exchange; a strict type check can reject a mismatched connection. Offspring scores form a compatibility matrix, which we use to identify and assess candidate groups.
 
-<p align="center">
-  <img src="figures/typed_crossover.png" width="90%" alt="Two parent agents exchange parts. Round and square ports represent data types. The new agent passes the check when the types match on each connection. A mismatch blocks execution.">
-</p>
+[Close-up of typed module exchange](figures/typed_crossover.png)
+
+## Model roles
+
+The planner writes a plan at the start of a task. The executor follows the plan, takes actions, and uses feedback to decide what to do next.
+
+The planner runs once, while the executor makes repeated calls. We test how the model assigned to each role affects task success and the cost of model calls. The comparisons include pairs from different model families, pairs that use the same model, and agents that use a single model throughout. All follow the same task rules and budgets. The tasks come from ALFWorld, a text environment for household activities. [ALFWorld](https://alfworld.github.io/)
 
 ## Reproduce
 
@@ -51,7 +57,7 @@ python figure_code/build_executor_matrix_figure.py
 python figure_code/build_evo_convergence_figure.py
 ~~~
 
-These commands draw the diagram of agent parts, the planner–executor comparison, and the search curves. The hand-drawn overview is included as a PNG.
+These commands draw the diagram of agent parts, the planner–executor comparison, and the search curves. The main overview is supplied as a PNG preview, a PDF with selectable vector labels, and an SVG with editable text. The illustration beneath the labels remains a raster image. [Overview sources and label editing](figure_code/README.md)
 
 The difficulty plot compares tasks by how much single Opus spent on them. To redraw it, pass the original results for each baseline task with `--baseline` to `figure_code/build_difficulty_figure.py`. The release includes the baseline totals. Redrawing this plot also requires the original per-task file. [Difficulty plot](figures/scaling_difficulty.png)
 
