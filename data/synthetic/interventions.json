@@ -1,0 +1,1837 @@
+{
+  "task": "D_exp6_dynamics",
+  "conditions": [
+    "stable",
+    "remove_niche",
+    "add_niche",
+    "increase_migration",
+    "standardize_interfaces",
+    "lower_budget"
+  ],
+  "results_per_condition": {
+    "stable": {
+      "condition": "stable",
+      "T": 25,
+      "N_init": 24,
+      "L": 16,
+      "alpha": 0.15,
+      "mu_initial": 0.05,
+      "beta_initial": 2.0,
+      "species_log": [
+        {
+          "gen": 1,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              24,
+              35
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          ],
+          "rii": 0.6997750094292606,
+          "K_within_mean": 0.820147712258834,
+          "K_between_mean": 0.24622883947974686
+        },
+        {
+          "gen": 5,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            8,
+            16
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              72,
+              73,
+              74,
+              76,
+              82
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              75,
+              77,
+              78,
+              79,
+              80,
+              81,
+              83
+            ]
+          ],
+          "rii": 0.7271198683736132,
+          "K_within_mean": 0.8866304508011325,
+          "K_between_mean": 0.2419438343914558
+        },
+        {
+          "gen": 10,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              132,
+              135
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              133,
+              134,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "rii": 0.7396828347228295,
+          "K_within_mean": 0.8919648124352662,
+          "K_between_mean": 0.2321937517604487
+        },
+        {
+          "gen": 15,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            9,
+            15
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              192,
+              196,
+              197,
+              200,
+              201,
+              203
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              193,
+              194,
+              195,
+              198,
+              199,
+              202
+            ]
+          ],
+          "rii": 0.7676214637382031,
+          "K_within_mean": 0.9539657362836925,
+          "K_between_mean": 0.22168116167389035
+        },
+        {
+          "gen": 20,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            4,
+            20
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              252
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263
+            ]
+          ],
+          "rii": 0.7584180993680589,
+          "K_within_mean": 0.9424103230329457,
+          "K_between_mean": 0.22766927725504252
+        },
+        {
+          "gen": 25,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            3,
+            21
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323
+            ]
+          ],
+          "rii": 0.7514462975298823,
+          "K_within_mean": 0.9521372081272617,
+          "K_between_mean": 0.23665722858814559
+        }
+      ],
+      "species_summary": [
+        {
+          "species_id": 0,
+          "birth_gen": 1,
+          "extinct_gen": 15,
+          "lifetime": 14,
+          "censored": false,
+          "max_size_observed": 8
+        },
+        {
+          "species_id": 1,
+          "birth_gen": 1,
+          "extinct_gen": 25,
+          "lifetime": 24,
+          "censored": false,
+          "max_size_observed": 20
+        },
+        {
+          "species_id": 2,
+          "birth_gen": 15,
+          "extinct_gen": null,
+          "lifetime": 10,
+          "censored": true,
+          "max_size_observed": 9
+        },
+        {
+          "species_id": 3,
+          "birth_gen": 25,
+          "extinct_gen": null,
+          "lifetime": 0,
+          "censored": true,
+          "max_size_observed": 21
+        }
+      ],
+      "n_species_total": 4,
+      "n_species_alive_at_T": 2,
+      "n_species_persistent_ge_10": 3,
+      "median_lifetime": 12.0,
+      "final_rii": 0.7514462975298823
+    },
+    "remove_niche": {
+      "condition": "remove_niche",
+      "T": 25,
+      "N_init": 24,
+      "L": 16,
+      "alpha": 0.15,
+      "mu_initial": 0.05,
+      "beta_initial": 2.0,
+      "species_log": [
+        {
+          "gen": 1,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              24,
+              35
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          ],
+          "rii": 0.6997750094292606,
+          "K_within_mean": 0.820147712258834,
+          "K_between_mean": 0.24622883947974686
+        },
+        {
+          "gen": 5,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            8,
+            16
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              72,
+              73,
+              74,
+              76,
+              82
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              75,
+              77,
+              78,
+              79,
+              80,
+              81,
+              83
+            ]
+          ],
+          "rii": 0.7271198683736132,
+          "K_within_mean": 0.8866304508011325,
+          "K_between_mean": 0.2419438343914558
+        },
+        {
+          "gen": 10,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              132,
+              135
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              133,
+              134,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "rii": 0.7396828347228295,
+          "K_within_mean": 0.8919648124352662,
+          "K_between_mean": 0.2321937517604487
+        },
+        {
+          "gen": 15,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            9,
+            15
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              192,
+              196,
+              197,
+              200,
+              201,
+              203
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              193,
+              194,
+              195,
+              198,
+              199,
+              202
+            ]
+          ],
+          "rii": 0.673491359905296,
+          "K_within_mean": 0.6180497580675456,
+          "K_between_mean": 0.20179858634400377
+        },
+        {
+          "gen": 20,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            4,
+            20
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              252
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263
+            ]
+          ],
+          "rii": 0.6572770095606558,
+          "K_within_mean": 0.6144197216140286,
+          "K_between_mean": 0.2105757647191922
+        },
+        {
+          "gen": 25,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            3,
+            21
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323
+            ]
+          ],
+          "rii": 0.6484811371254059,
+          "K_within_mean": 0.621960974315029,
+          "K_between_mean": 0.21863101479511246
+        }
+      ],
+      "species_summary": [
+        {
+          "species_id": 0,
+          "birth_gen": 1,
+          "extinct_gen": 15,
+          "lifetime": 14,
+          "censored": false,
+          "max_size_observed": 8
+        },
+        {
+          "species_id": 1,
+          "birth_gen": 1,
+          "extinct_gen": 25,
+          "lifetime": 24,
+          "censored": false,
+          "max_size_observed": 20
+        },
+        {
+          "species_id": 2,
+          "birth_gen": 15,
+          "extinct_gen": null,
+          "lifetime": 10,
+          "censored": true,
+          "max_size_observed": 9
+        },
+        {
+          "species_id": 3,
+          "birth_gen": 25,
+          "extinct_gen": null,
+          "lifetime": 0,
+          "censored": true,
+          "max_size_observed": 21
+        }
+      ],
+      "n_species_total": 4,
+      "n_species_alive_at_T": 2,
+      "n_species_persistent_ge_10": 3,
+      "median_lifetime": 12.0,
+      "final_rii": 0.6484811371254059
+    },
+    "add_niche": {
+      "condition": "add_niche",
+      "T": 25,
+      "N_init": 24,
+      "L": 16,
+      "alpha": 0.15,
+      "mu_initial": 0.05,
+      "beta_initial": 2.0,
+      "species_log": [
+        {
+          "gen": 1,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              24,
+              35
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          ],
+          "rii": 0.6997750094292606,
+          "K_within_mean": 0.820147712258834,
+          "K_between_mean": 0.24622883947974686
+        },
+        {
+          "gen": 5,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            8,
+            16
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              72,
+              73,
+              74,
+              76,
+              82
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              75,
+              77,
+              78,
+              79,
+              80,
+              81,
+              83
+            ]
+          ],
+          "rii": 0.7271198683736132,
+          "K_within_mean": 0.8866304508011325,
+          "K_between_mean": 0.2419438343914558
+        },
+        {
+          "gen": 10,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              132,
+              135
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              133,
+              134,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "rii": 0.7396828347228295,
+          "K_within_mean": 0.8919648124352662,
+          "K_between_mean": 0.2321937517604487
+        },
+        {
+          "gen": 15,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            9,
+            15
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              192,
+              196,
+              197,
+              200,
+              201,
+              203
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              193,
+              194,
+              195,
+              198,
+              199,
+              202
+            ]
+          ],
+          "rii": 0.7622708706528958,
+          "K_within_mean": 0.9977060712883297,
+          "K_between_mean": 0.23718379590942357
+        },
+        {
+          "gen": 20,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            4,
+            20
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              252
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263
+            ]
+          ],
+          "rii": 0.7311928672592591,
+          "K_within_mean": 0.9707621077338074,
+          "K_between_mean": 0.26094777902209004
+        },
+        {
+          "gen": 25,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            3,
+            21
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323
+            ]
+          ],
+          "rii": 0.7311567400757433,
+          "K_within_mean": 0.9873761826396865,
+          "K_between_mean": 0.26544943198126486
+        }
+      ],
+      "species_summary": [
+        {
+          "species_id": 0,
+          "birth_gen": 1,
+          "extinct_gen": 15,
+          "lifetime": 14,
+          "censored": false,
+          "max_size_observed": 8
+        },
+        {
+          "species_id": 1,
+          "birth_gen": 1,
+          "extinct_gen": 25,
+          "lifetime": 24,
+          "censored": false,
+          "max_size_observed": 20
+        },
+        {
+          "species_id": 2,
+          "birth_gen": 15,
+          "extinct_gen": null,
+          "lifetime": 10,
+          "censored": true,
+          "max_size_observed": 9
+        },
+        {
+          "species_id": 3,
+          "birth_gen": 25,
+          "extinct_gen": null,
+          "lifetime": 0,
+          "censored": true,
+          "max_size_observed": 21
+        }
+      ],
+      "n_species_total": 4,
+      "n_species_alive_at_T": 2,
+      "n_species_persistent_ge_10": 3,
+      "median_lifetime": 12.0,
+      "final_rii": 0.7311567400757433
+    },
+    "increase_migration": {
+      "condition": "increase_migration",
+      "T": 25,
+      "N_init": 24,
+      "L": 16,
+      "alpha": 0.15,
+      "mu_initial": 0.15000000000000002,
+      "beta_initial": 2.0,
+      "species_log": [
+        {
+          "gen": 1,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              24,
+              35
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          ],
+          "rii": 0.6997750094292606,
+          "K_within_mean": 0.820147712258834,
+          "K_between_mean": 0.24622883947974686
+        },
+        {
+          "gen": 5,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            8,
+            16
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              72,
+              73,
+              74,
+              76,
+              82
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              75,
+              77,
+              78,
+              79,
+              80,
+              81,
+              83
+            ]
+          ],
+          "rii": 0.7271198683736132,
+          "K_within_mean": 0.8866304508011325,
+          "K_between_mean": 0.2419438343914558
+        },
+        {
+          "gen": 10,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              132,
+              135
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              133,
+              134,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "rii": 0.7396828347228295,
+          "K_within_mean": 0.8919648124352662,
+          "K_between_mean": 0.2321937517604487
+        },
+        {
+          "gen": 15,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            8,
+            16
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              192,
+              196,
+              197,
+              200,
+              201
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              193,
+              194,
+              195,
+              198,
+              199,
+              202,
+              203
+            ]
+          ],
+          "rii": 0.6949791627298862,
+          "K_within_mean": 0.7681561679603279,
+          "K_between_mean": 0.23430363781048213
+        },
+        {
+          "gen": 20,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              252,
+              259
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              260,
+              261,
+              262,
+              263
+            ]
+          ],
+          "rii": 0.7095156242172174,
+          "K_within_mean": 0.8038421937812146,
+          "K_between_mean": 0.23350359817888314
+        },
+        {
+          "gen": 25,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            3,
+            21
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323
+            ]
+          ],
+          "rii": 0.7054377938001923,
+          "K_within_mean": 0.8773896442779081,
+          "K_between_mean": 0.2584458296099273
+        }
+      ],
+      "species_summary": [
+        {
+          "species_id": 0,
+          "birth_gen": 1,
+          "extinct_gen": null,
+          "lifetime": 24,
+          "censored": true,
+          "max_size_observed": 8
+        },
+        {
+          "species_id": 1,
+          "birth_gen": 1,
+          "extinct_gen": 25,
+          "lifetime": 24,
+          "censored": false,
+          "max_size_observed": 19
+        },
+        {
+          "species_id": 2,
+          "birth_gen": 25,
+          "extinct_gen": null,
+          "lifetime": 0,
+          "censored": true,
+          "max_size_observed": 21
+        }
+      ],
+      "n_species_total": 3,
+      "n_species_alive_at_T": 2,
+      "n_species_persistent_ge_10": 2,
+      "median_lifetime": 24.0,
+      "final_rii": 0.7054377938001923
+    },
+    "standardize_interfaces": {
+      "condition": "standardize_interfaces",
+      "T": 25,
+      "N_init": 24,
+      "L": 16,
+      "alpha": 0.15,
+      "mu_initial": 0.05,
+      "beta_initial": 2.0,
+      "species_log": [
+        {
+          "gen": 1,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              24,
+              35
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          ],
+          "rii": 0.6997750094292606,
+          "K_within_mean": 0.820147712258834,
+          "K_between_mean": 0.24622883947974686
+        },
+        {
+          "gen": 5,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            8,
+            16
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              72,
+              73,
+              74,
+              76,
+              82
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              75,
+              77,
+              78,
+              79,
+              80,
+              81,
+              83
+            ]
+          ],
+          "rii": 0.7271198683736132,
+          "K_within_mean": 0.8866304508011325,
+          "K_between_mean": 0.2419438343914558
+        },
+        {
+          "gen": 10,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              132,
+              135
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              133,
+              134,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "rii": 0.7396828347228295,
+          "K_within_mean": 0.8919648124352662,
+          "K_between_mean": 0.2321937517604487
+        },
+        {
+          "gen": 15,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            7,
+            17
+          ],
+          "cluster_members": [
+            [
+              179,
+              0,
+              2,
+              3,
+              5,
+              192,
+              198
+            ],
+            [
+              172,
+              174,
+              184,
+              185,
+              187,
+              190,
+              4,
+              193,
+              194,
+              195,
+              196,
+              197,
+              199,
+              200,
+              201,
+              202,
+              203
+            ]
+          ],
+          "rii": 4.8897033089190245e-09,
+          "K_within_mean": 0.20451139827918557,
+          "K_between_mean": 0.20451139827918552
+        },
+        {
+          "gen": 20,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              250,
+              179,
+              187,
+              202,
+              252
+            ],
+            [
+              195,
+              223,
+              172,
+              174,
+              184,
+              185,
+              190,
+              194,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263
+            ]
+          ],
+          "rii": 4.8897035309636294e-09,
+          "K_within_mean": 0.20451139827918557,
+          "K_between_mean": 0.20451139827918546
+        },
+        {
+          "gen": 25,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            9,
+            15
+          ],
+          "cluster_members": [
+            [
+              195,
+              223,
+              250,
+              288,
+              291,
+              294,
+              299,
+              300,
+              312
+            ],
+            [
+              254,
+              274,
+              281,
+              286,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323
+            ]
+          ],
+          "rii": 4.8897030868744196e-09,
+          "K_within_mean": 0.20451139827918566,
+          "K_between_mean": 0.20451139827918563
+        }
+      ],
+      "species_summary": [
+        {
+          "species_id": 0,
+          "birth_gen": 1,
+          "extinct_gen": 15,
+          "lifetime": 14,
+          "censored": false,
+          "max_size_observed": 8
+        },
+        {
+          "species_id": 1,
+          "birth_gen": 1,
+          "extinct_gen": 15,
+          "lifetime": 14,
+          "censored": false,
+          "max_size_observed": 19
+        },
+        {
+          "species_id": 2,
+          "birth_gen": 15,
+          "extinct_gen": 20,
+          "lifetime": 5,
+          "censored": false,
+          "max_size_observed": 7
+        },
+        {
+          "species_id": 3,
+          "birth_gen": 15,
+          "extinct_gen": 20,
+          "lifetime": 5,
+          "censored": false,
+          "max_size_observed": 17
+        },
+        {
+          "species_id": 4,
+          "birth_gen": 20,
+          "extinct_gen": 25,
+          "lifetime": 5,
+          "censored": false,
+          "max_size_observed": 5
+        },
+        {
+          "species_id": 5,
+          "birth_gen": 20,
+          "extinct_gen": 25,
+          "lifetime": 5,
+          "censored": false,
+          "max_size_observed": 19
+        },
+        {
+          "species_id": 6,
+          "birth_gen": 25,
+          "extinct_gen": null,
+          "lifetime": 0,
+          "censored": true,
+          "max_size_observed": 9
+        },
+        {
+          "species_id": 7,
+          "birth_gen": 25,
+          "extinct_gen": null,
+          "lifetime": 0,
+          "censored": true,
+          "max_size_observed": 15
+        }
+      ],
+      "n_species_total": 8,
+      "n_species_alive_at_T": 2,
+      "n_species_persistent_ge_10": 2,
+      "median_lifetime": 5.0,
+      "final_rii": 4.8897030868744196e-09
+    },
+    "lower_budget": {
+      "condition": "lower_budget",
+      "T": 25,
+      "N_init": 24,
+      "L": 16,
+      "alpha": 0.15,
+      "mu_initial": 0.05,
+      "beta_initial": 0.5,
+      "species_log": [
+        {
+          "gen": 1,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              24,
+              35
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34
+            ]
+          ],
+          "rii": 0.6997750094292606,
+          "K_within_mean": 0.820147712258834,
+          "K_between_mean": 0.24622883947974686
+        },
+        {
+          "gen": 5,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            8,
+            16
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              72,
+              73,
+              74,
+              76,
+              82
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              75,
+              77,
+              78,
+              79,
+              80,
+              81,
+              83
+            ]
+          ],
+          "rii": 0.7271198683736132,
+          "K_within_mean": 0.8866304508011325,
+          "K_between_mean": 0.2419438343914558
+        },
+        {
+          "gen": 10,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            5,
+            19
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              132,
+              135
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              133,
+              134,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143
+            ]
+          ],
+          "rii": 0.7396828347228295,
+          "K_within_mean": 0.8919648124352662,
+          "K_between_mean": 0.2321937517604487
+        },
+        {
+          "gen": 15,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            9,
+            15
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              192,
+              196,
+              197,
+              200,
+              201,
+              203
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              193,
+              194,
+              195,
+              198,
+              199,
+              202
+            ]
+          ],
+          "rii": 0.7482929568085831,
+          "K_within_mean": 0.8807810559401479,
+          "K_between_mean": 0.2216987955414156
+        },
+        {
+          "gen": 20,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            4,
+            20
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14,
+              252
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              253,
+              254,
+              255,
+              256,
+              257,
+              258,
+              259,
+              260,
+              261,
+              262,
+              263
+            ]
+          ],
+          "rii": 0.7468239859713663,
+          "K_within_mean": 0.916607662795618,
+          "K_between_mean": 0.23206307474787247
+        },
+        {
+          "gen": 25,
+          "n_clusters": 2,
+          "cluster_sizes": [
+            3,
+            21
+          ],
+          "cluster_members": [
+            [
+              12,
+              13,
+              14
+            ],
+            [
+              0,
+              2,
+              3,
+              4,
+              5,
+              8,
+              9,
+              10,
+              11,
+              312,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              319,
+              320,
+              321,
+              322,
+              323
+            ]
+          ],
+          "rii": 0.7376611512095419,
+          "K_within_mean": 0.9333664749075896,
+          "K_between_mean": 0.24485828678920382
+        }
+      ],
+      "species_summary": [
+        {
+          "species_id": 0,
+          "birth_gen": 1,
+          "extinct_gen": 15,
+          "lifetime": 14,
+          "censored": false,
+          "max_size_observed": 8
+        },
+        {
+          "species_id": 1,
+          "birth_gen": 1,
+          "extinct_gen": 25,
+          "lifetime": 24,
+          "censored": false,
+          "max_size_observed": 20
+        },
+        {
+          "species_id": 2,
+          "birth_gen": 15,
+          "extinct_gen": null,
+          "lifetime": 10,
+          "censored": true,
+          "max_size_observed": 9
+        },
+        {
+          "species_id": 3,
+          "birth_gen": 25,
+          "extinct_gen": null,
+          "lifetime": 0,
+          "censored": true,
+          "max_size_observed": 21
+        }
+      ],
+      "n_species_total": 4,
+      "n_species_alive_at_T": 2,
+      "n_species_persistent_ge_10": 3,
+      "median_lifetime": 12.0,
+      "final_rii": 0.7376611512095419
+    }
+  },
+  "cox_ph_stable": {
+    "n_rows": 4,
+    "n_extinct": 2,
+    "warning": "too few events for Cox PH"
+  },
+  "cox_ph_pooled": {
+    "n_rows": 27,
+    "n_extinct": 15,
+    "coefficients": {
+      "max_size": -0.02190451372246356,
+      "birth_gen": 0.3412103980571071
+    },
+    "hazard_ratios": {
+      "max_size": 0.9783336480295494,
+      "birth_gen": 1.4066491659815963
+    },
+    "p_values": {
+      "max_size": 0.6389504126396108,
+      "birth_gen": 0.05062903327850109
+    },
+    "concordance": 0.8761904761904762
+  },
+  "G6_pass_stable": true,
+  "elapsed_sec": 2.34747314453125
+}

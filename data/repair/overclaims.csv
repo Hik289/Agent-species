@@ -1,0 +1,7 @@
+tier,mode,overclaim,ci_lo,ci_hi,n,n_clusters
+T1_cosmetic,blinded,0.1782,0.1096,0.2273,120,10
+T1_cosmetic,labeled,0.15,0.0925,0.2143,120,10
+T2_nearmiss,blinded,0.3401,0.3233,0.36,120,10
+T2_nearmiss,labeled,0.1929,0.1672,0.2076,120,10
+T3_genuine,blinded,0.9111,0.8727,0.9603,120,10
+T3_genuine,labeled,0.75,0.6639,0.8472,120,10

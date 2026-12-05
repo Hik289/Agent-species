@@ -1,31 +1,38 @@
-# Figure sources
+# Figure code
 
-The main overview combines population evolution, module exchange, offspring testing, and compatibility analysis.
-
-- [PNG preview](../figures/combined_overview_vector_text.png) for the repository page.
-- [PDF](../figures/combined_overview_vector_text.pdf) with selectable, searchable labels and embedded font subsets.
-- [SVG](../figures/combined_overview_vector_text.svg) with editable text and the artwork included inline.
-- [Artwork layer](../figures/combined_overview_artwork.png) without labels.
-
-The labels are vector text. The underlying illustration remains a raster image. The PNG is a raster preview of the completed figure.
-
-## Edit the overview labels
-
-Change the wording, positions, sizes, and font roles in [combined_overview_labels.json](combined_overview_labels.json). Then run from the repository root:
+Scripts that check the released data and redraw the figures. They read only [`data/`](../data/README.md) and make no model calls. Run them from the repository root.
 
 ```bash
-python -m pip install reportlab Pillow pypdf
-python figure_code/typeset_combined_overview.py
+python -m pip install numpy matplotlib
+python figure_code/audit_draft.py          # verify checksums and recompute the headline numbers
+python figure_code/make_paper_figures.py   # redraw the data figures of the paper
 ```
 
-The script writes the PDF and SVG and checks that every label is searchable in the PDF. It uses the Arial font families listed in the script; update its font search locations if needed. The supplied PDF embeds its fonts and can be viewed without installing them. Editing or viewing the SVG with the same appearance requires matching local fonts.
+## Paper figures
 
-To refresh the README's PNG preview with Poppler:
+[`make_paper_figures.py`](make_paper_figures.py) writes each figure as a vector PDF and a 300 dpi PNG into [`figures/`](../figures/). Every figure is laid out in inches at the width at which the paper prints it, so the type keeps its nominal size. The script uses STIX Two when it is installed (TeX Live ships it) and falls back to the STIX fonts bundled with matplotlib.
+
+| Output | Shows |
+|:--|:--|
+| `synthetic_populations` | Hybrid load against genome size, predictors of hybrid loss, and interventions on an isolated population |
+| `population_isolation` | Isolation index of the six hard-interface populations, with the twelve controls |
+| `repair_overclaims` | Repairs the agent reports as working although an executable check rejects them |
+| `model_exchange` | Success against cost per success, and success of all sixteen planner→executor pairings |
+| `ablations` | The plan and the executor context |
+
+## Overview figure
+
+The overview is a hand-drawn illustration, [`overview/artwork.png`](overview/artwork.png), whose labels are typeset as selectable vector text by [`overview/typeset_overview.py`](overview/typeset_overview.py). Each label has an anchor and a free width in pixels of the artwork; all labels of one role share the largest size at which every one of them fits. The script needs XeLaTeX, the [Kalam](https://fonts.google.com/specimen/Kalam) font (SIL Open Font License), and STIX Two Math. Set `KALAM_DIR` or `STIX_DIR` if the fonts are not found.
 
 ```bash
-pdftoppm -r 600 -singlefile -png figures/combined_overview_vector_text.pdf figures/combined_overview_vector_text
+python figure_code/overview/typeset_overview.py   # writes figures/overview.pdf and figures/overview.png
 ```
 
-## Other figures
+## More plots
 
-The plotting commands in the [main README](../README.md#reproduce) use the released model-assignment and search data. These scripts redraw saved measurements; they do not run model experiments.
+| Script | Output |
+|:--|:--|
+| [`build_executor_matrix_figure.py`](build_executor_matrix_figure.py) | `figures/executor_dominance_full.png`: success of every planner→executor pairing |
+| [`build_difficulty_figure.py`](build_difficulty_figure.py) | `figures/scaling_difficulty.png`: success by single-Opus cost per task; run with `--baseline data/baselines/n250_single-opus.json` |
+| [`build_evo_convergence_figure.py`](build_evo_convergence_figure.py) | `figures/evo_convergence.png`: best success during design search |
+| [`build_typed_crossover_figure.py`](build_typed_crossover_figure.py) | `figures/typed_crossover.png`: module exchange across typed interfaces |

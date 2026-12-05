@@ -44,12 +44,13 @@ def main():
 
     print("Checked 16 planner–executor pairs and five saved search runs.")
     baseline = load(DATA / "final_audit.json")["raw_checks"]["n250_single-opus"]
-    print(f"Single Opus: {baseline['successes']}/{baseline['n']}, "
-          f"${baseline['CoP_from_vectors']:.4f} per success (saved totals)")
-    for name in ("opus->sol", "sol->opus", "opus->opus"):
+    print(f"{'Single Opus':<16}{baseline['successes']:>4}/{baseline['n']}  "
+          f"{100 * baseline['CoP_from_vectors']:5.1f}¢ per success")
+    names = {"opus->sol": "Opus → GPT-sol", "sol->opus": "GPT-sol → Opus", "opus->opus": "Opus → Opus"}
+    for name, label in names.items():
         row = matrix[name]
-        print(f"{name}: {sum(row['per_task'])}/{row['n']}, "
-              f"${row['CoP']:.4f} per success")
+        cents = 100 * sum(row["per_task_cost"]) / sum(row["per_task"])
+        print(f"{label:<16}{sum(row['per_task']):>4}/{row['n']}  {cents:5.1f}¢ per success")
 
 
 if __name__ == "__main__":
