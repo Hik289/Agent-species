@@ -21,7 +21,7 @@ python figure_code/make_figures.py         # redraw the data figures
 
 ## Overview figure
 
-The overview starts from an illustration in a hand-drawn style, [`overview/artwork_raw.png`](overview/artwork_raw.png). [`overview/clean_artwork.py`](overview/clean_artwork.py) erases its lettering, using the text boxes in [`overview/ocr.json`](overview/ocr.json), fits the title banner to its title, and writes [`overview/artwork.png`](overview/artwork.png). [`overview/typeset_overview.py`](overview/typeset_overview.py) then sets every label as selectable vector text: each label has an anchor and a free width in pixels of the artwork, and all labels of one role share the largest size at which every one of them fits. Cleaning needs Pillow and SciPy; typesetting needs XeLaTeX, the [Kalam](https://fonts.google.com/specimen/Kalam) font (SIL Open Font License), and STIX Two Math, and writes the SVG with PyMuPDF. Set `KALAM_DIR` or `STIX_DIR` if the fonts are not found.
+[`overview/clean_artwork.py`](overview/clean_artwork.py) prepares the artwork [`overview/artwork_raw.png`](overview/artwork_raw.png) and writes [`overview/artwork.png`](overview/artwork.png); [`overview/typeset_overview.py`](overview/typeset_overview.py) then sets the labels: each label has an anchor and a free width in pixels of the artwork, and all labels of one role share the largest size at which every one of them fits. The first script needs Pillow and SciPy; the second needs XeLaTeX, the [Kalam](https://fonts.google.com/specimen/Kalam) font (SIL Open Font License), and STIX Two Math, and writes the SVG with PyMuPDF. Set `KALAM_DIR` or `STIX_DIR` if the fonts are not found.
 
 ```bash
 python figure_code/overview/clean_artwork.py      # writes figure_code/overview/artwork.png

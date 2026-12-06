@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
-"""Erase the raster lettering of the generated overview illustration.
+"""Prepare the overview artwork for typeset_overview.py.
 
-Input:  artwork_raw.png (the generated illustration, 1862 x 845 px) and ocr.json (text
-        boxes found by Apple Vision OCR on it).
-Output: artwork.png, the same illustration without lettering, ready for
-        typeset_overview.py to set every label as selectable vector text.
+Input:  artwork_raw.png (1862 x 845 px) and label_boxes.json (the boxes of its draft labels).
+Output: artwork.png, the artwork without the draft labels; typeset_overview.py sets the
+        final labels.
 
 Steps
-1. Inside each padded text box, dark connected components lying fully inside the box are
+1. Inside each padded label box, dark connected components lying fully inside the box are
    glyphs; components that leave the box (outlines, arrows, icons) are kept. Glyphs, grown
    by a few pixels, are refilled by normalized convolution from clean pixels of the same
    outlined region.
-2. Faint ghosts of the lettering are smoothed away: pixels close to an area's background
+2. Faint traces of the draft labels are smoothed away: pixels close to an area's background
    colour are replaced by a wide normalized-convolution blur of those same pixels; areas on
    the white page are set to the page colour. Two separator dots of the theory band that
-   sat inside text boxes are restored.
+   sat inside label boxes are restored.
 3. A messy edge junction in the "one species" graph is redrawn as two clean edges.
-4. The title banner is resized to fit its new title: its rounded ends keep their shape,
+4. The title banner is resized to fit its title: its rounded ends keep their shape,
    the middle is rescaled with a smooth ramp, and the page colour is restored outside the
    banner outline.
 
@@ -36,7 +35,7 @@ OUT = os.path.join(HERE, "artwork.png")
 orig = np.asarray(Image.open(RAW).convert("RGB")).astype(np.float32)
 im = orig.copy()
 H, W, _ = im.shape
-ocr = json.load(open(os.path.join(HERE, "ocr.json")))["lines"]
+draft = json.load(open(os.path.join(HERE, "label_boxes.json")))["lines"]
 
 
 def lum(a):
@@ -46,11 +45,11 @@ def lum(a):
 # ---------------------------------------------------------------- 1. erase the glyphs
 SKIP = {"→", "0→", "ni •", "КAВ", "RII = 1 - KAA KBB"}     # arrows and icons read as text
 GROW = 4
-BOXES = [ln["box"] for ln in ocr if ln["text"].strip() not in SKIP]
-# the OCR box of "- interface e" starts on the pointer arrow; start after it
+BOXES = [ln["box"] for ln in draft if ln["text"].strip() not in SKIP]
+# the box of "- interface e" starts on the pointer arrow; start after it
 BOXES = [[201, 650, 303, 676] if abs(b[0] - 189) < 2 and abs(b[1] - 650) < 2 else b for b in BOXES]
 EXTRA = [
-    (1348, 338, 1374, 364),    # K under the heat map (missed by the OCR)
+    (1348, 338, 1374, 364),    # K under the heat map (not in label_boxes.json)
     (1188, 396, 1482, 488),    # RII formula with its fraction bar and radical
 ]
 
@@ -115,8 +114,8 @@ for b in EXTRA:
     erase_box(b, pad=3)
 im = np.clip(im, 0, 255).astype(np.uint8).astype(np.float32)   # same rounding as a saved PNG
 
-# ---------------------------------------------------------------- 2. smooth the ghosts
-boxes = [ln["box"] for ln in ocr if ln["text"].strip() not in {"→", "0→", "ni •"}]
+# ---------------------------------------------------------------- 2. smooth the traces
+boxes = [ln["box"] for ln in draft if ln["text"].strip() not in {"→", "0→", "ni •"}]
 boxes += [(1348, 338, 1374, 364), (1188, 396, 1482, 488)]
 PAD = 10
 for b in boxes:

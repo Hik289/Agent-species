@@ -207,7 +207,7 @@ Opus → Opus      238/250   22.6¢ per success
 | Over-claimed repairs | [`figure_code/make_figures.py`](figure_code/make_figures.py) | [`data/repair/`](data/repair/) |
 | Model exchange | [`figure_code/make_figures.py`](figure_code/make_figures.py) | [`data/matrix_cells/`](data/matrix_cells/), [`data/baselines/`](data/baselines/) |
 
-The overview is an illustration in a hand-drawn style: [`clean_artwork.py`](figure_code/overview/clean_artwork.py) removes its lettering, and [`typeset_overview.py`](figure_code/overview/typeset_overview.py) sets every label as selectable vector text, which needs XeLaTeX with the [Kalam](https://fonts.google.com/specimen/Kalam) and STIX Two fonts. More plots and the full list of scripts are in [`figure_code/`](figure_code/README.md).
+Typesetting the overview needs XeLaTeX with the [Kalam](https://fonts.google.com/specimen/Kalam) and STIX Two fonts. More plots and the full list of scripts are in [`figure_code/`](figure_code/README.md).
 
 **Running new experiments.** The experiment code in [`code/`](code/README.md) needs the benchmark datasets ([ALFWorld](https://alfworld.github.io/), [PlanBench](https://github.com/karthikv792/LLMs-Planning), [LoCoMo](https://snap-research.github.io/locomo/), [HotpotQA](https://hotpotqa.github.io/)), model API access, and the packages in [`code/requirements.txt`](code/requirements.txt). Copy [`.env.example`](.env.example) to `.env` and fill in the variables your run needs.
 

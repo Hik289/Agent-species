@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Typeset the labels of the overview figure (Figure 1) as selectable vector text.
+"""Set the labels of the overview figure (Figure 1).
 
-The artwork (artwork.png, 1862 x 845 px, written by clean_artwork.py) carries no text.
+The artwork (artwork.png, 1862 x 845 px, written by clean_artwork.py) carries no labels.
 Every label below has an anchor and a slot (free width) in pixels of the artwork. A first
 XeLaTeX pass measures each label at 10 pt; each role then gets the largest size at which
-all of its labels fit their slots, capped by a design size taken from the lettering of the
-original illustration, so sizes are uniform within a role. The second pass writes the
+all of its labels fit their slots, capped by a design size for the role, so sizes are
+uniform within a role. The second pass writes the
 figure as a PDF and, for the README, as an SVG with the text set as outlines (needs PyMuPDF).
 
 Fonts: Kalam (text; SIL Open Font License, https://fonts.google.com/specimen/Kalam) and
