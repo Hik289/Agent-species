@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "../.."))
 OUT_PDF = os.path.join(ROOT, "figures", "overview.pdf")
 OUT_PNG = os.path.join(ROOT, "figures", "overview.png")     # None: no preview
-PRINT_W = 455.24                                            # pt, the paper's text width
+PRINT_W = 455.24                                            # pt, print width of the figure
 IMG_W, IMG_H = 1862, 845
 S = PRINT_W / IMG_W                                         # pt per pixel
 

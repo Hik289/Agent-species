@@ -4,7 +4,7 @@
 
 ### When Do Populations of LLM Agents Split Apart?
 
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#-reproducing-the-paper) [![Data released](https://img.shields.io/badge/Data-Released-1F4E79)](data/) [![Reproduce offline](https://img.shields.io/badge/Reproduce-No%20API%20calls-D2615C)](#-reproducing-the-paper) [![MIT license](https://img.shields.io/badge/License-MIT-2E8B74)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#-reproducing-the-results) [![Data released](https://img.shields.io/badge/Data-Released-1F4E79)](data/) [![Reproduce offline](https://img.shields.io/badge/Reproduce-No%20API%20calls-D2615C)](#-reproducing-the-results) [![MIT license](https://img.shields.io/badge/License-MIT-2E8B74)](LICENSE)
 
 </div>
 
@@ -15,7 +15,7 @@
 
 ## 🔥 News
 
-- **[2026-12-05]** 🚀 Recent commit: redrawn overview figure, Epistatic Speciation Theory, and every result of the paper with what explains it, together with the data and scripts that redraw each figure.
+- **[2026-12-05]** 🚀 Recent commit: redrawn overview figure, Epistatic Speciation Theory, and every result with what explains it, together with the data and scripts that redraw each figure.
 
 ## 💡 TL;DR
 
@@ -68,7 +68,7 @@ Population genetics traces hybrid failure to epistasis, the interaction of genes
 | **Theorem&nbsp;3** | Smooth landscapes | $`f`$ concave $`\Rightarrow\mathrm{RII}(a,b)\le 0`$ | No isolation without sharp interactions |
 | **Proposition&nbsp;1** | Specialization alone | hybrid deficit $`c/4`$ under a common test | Niches alone do not isolate |
 
-Corollary 1 assumes that every pair of modules interacts and that the parents are equally fit; the full statements and proofs are in the paper. The theory makes three testable predictions: hybrid loss tracks the load and crosses a given level at a sharp genome size; barriers live in the interfaces; and ecological specialization alone does not isolate.
+Corollary 1 assumes that every pair of modules interacts and that the parents are equally fit. The theory makes three testable predictions: hybrid loss tracks the load and crosses a given level at a sharp genome size; barriers live in the interfaces; and ecological specialization alone does not isolate.
 
 ## 📊 Results
 
@@ -166,7 +166,7 @@ The executor moves success more than the planner, because it acts at every turn 
 
 A planner that writes an empty strategy performs like no planner at all, so the gain comes from the content of the plan rather than from the extra stage. In a degraded single-agent harness, restoring both the action history and the full context recovers nearly all of the lost accuracy, whereas either alone does not: the history tells the executor what it has already tried, and the full context keeps the whole strategy in view.
 
-## 🔧 Reproducing the Paper
+## 🔧 Reproducing the Results
 
 Everything below runs offline from the released results; no API keys are needed.
 
@@ -177,7 +177,7 @@ python3 -m venv .venv && source .venv/bin/activate
 python -m pip install numpy matplotlib
 
 python figure_code/audit_draft.py          # verify checksums and recompute the headline numbers
-python figure_code/make_paper_figures.py   # redraw every data figure of the paper into figures/
+python figure_code/make_figures.py         # redraw every data figure into figures/
 ```
 
 The audit checks the SHA-256 of every saved result, confirms task counts, and prints the headline comparison:
@@ -193,10 +193,10 @@ Opus → Opus      238/250   22.6¢ per success
 | Figure | Script | Data |
 |:--|:--|:--|
 | Overview | [`figure_code/overview/clean_artwork.py`](figure_code/overview/clean_artwork.py), [`typeset_overview.py`](figure_code/overview/typeset_overview.py) | [`figure_code/overview/artwork_raw.png`](figure_code/overview/artwork_raw.png) |
-| Synthetic populations | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/synthetic/`](data/synthetic/) |
-| Isolation of the populations | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/populations/`](data/populations/) |
-| Over-claimed repairs | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/repair/`](data/repair/) |
-| Model exchange | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/matrix_cells/`](data/matrix_cells/), [`data/baselines/`](data/baselines/) |
+| Synthetic populations | [`figure_code/make_figures.py`](figure_code/make_figures.py) | [`data/synthetic/`](data/synthetic/) |
+| Isolation of the populations | [`figure_code/make_figures.py`](figure_code/make_figures.py) | [`data/populations/`](data/populations/) |
+| Over-claimed repairs | [`figure_code/make_figures.py`](figure_code/make_figures.py) | [`data/repair/`](data/repair/) |
+| Model exchange | [`figure_code/make_figures.py`](figure_code/make_figures.py) | [`data/matrix_cells/`](data/matrix_cells/), [`data/baselines/`](data/baselines/) |
 
 The overview is an illustration in a hand-drawn style: [`clean_artwork.py`](figure_code/overview/clean_artwork.py) removes its lettering, and [`typeset_overview.py`](figure_code/overview/typeset_overview.py) sets every label as selectable vector text, which needs XeLaTeX with the [Kalam](https://fonts.google.com/specimen/Kalam) and STIX Two fonts. More plots and the full list of scripts are in [`figure_code/`](figure_code/README.md).
 

@@ -5,12 +5,12 @@ Scripts that check the released data and redraw the figures. They read only [`da
 ```bash
 python -m pip install numpy matplotlib
 python figure_code/audit_draft.py          # verify checksums and recompute the headline numbers
-python figure_code/make_paper_figures.py   # redraw the data figures of the paper
+python figure_code/make_figures.py         # redraw the data figures
 ```
 
-## Paper figures
+## Data figures
 
-[`make_paper_figures.py`](make_paper_figures.py) writes each figure as a vector PDF and a 300 dpi PNG into [`figures/`](../figures/). Every figure is laid out in inches at the width at which the paper prints it, so the type keeps its nominal size. The script uses STIX Two when it is installed (TeX Live ships it) and falls back to the STIX fonts bundled with matplotlib.
+[`make_figures.py`](make_figures.py) writes each figure as a vector PDF and a 300 dpi PNG into [`figures/`](../figures/). Every figure is laid out in inches at its print width, 6.30 in for full-width figures and 3.03 in for column figures, so the type keeps its nominal size. The script uses STIX Two when it is installed (TeX Live ships it) and falls back to the STIX fonts bundled with matplotlib.
 
 | Output | Shows |
 |:--|:--|

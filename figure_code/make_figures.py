@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
-"""Redraw the data figures of the paper from the released results.
+"""Redraw the data figures from the released results.
 
 Inputs (all under data/):
-  synthetic/load_sweep.json        hybrid load against genome size (Figure 2a; fits in Table 5)
-  synthetic/loss_predictors.json   variance in hybrid loss explained by each distance (Figure 2b)
-  synthetic/interventions.json     interventions on an isolated population (Figure 2c)
+  synthetic/load_sweep.json        hybrid load against genome size
+  synthetic/loss_predictors.json   variance in hybrid loss explained by each distance
+  synthetic/interventions.json     interventions on an isolated population
   populations/rii_trajectory.csv, populations/k_clusters_trajectory.csv
-                                   isolation index and cluster count per checkpoint (Figure 3)
-  repair/overclaims.csv            over-claimed repairs with cluster-bootstrap intervals (Figure 4)
-  matrix_cells/, baselines/        per-task ALFWorld outcomes and costs (Figure 5)
-The ablations are reported as a table in the paper (Table 3) and in the README.
+                                   isolation index and cluster count per checkpoint
+  repair/overclaims.csv            over-claimed repairs with cluster-bootstrap intervals
+  matrix_cells/, baselines/        per-task ALFWorld outcomes and costs
+The ablations are reported as a table in the README.
 
 Outputs (vector PDF and PNG preview) in figures/:
   synthetic_populations, population_isolation, repair_overclaims, model_exchange
 
-Every figure is laid out in absolute inches at the width at which the paper prints it
-(ACL text width 6.30 in, column width 3.03 in), so the type appears at its nominal size.
+Every figure is laid out in absolute inches at its print width (6.30 in for full-width
+figures, 3.03 in for column figures), so the type appears at its nominal size.
 
-    python figure_code/make_paper_figures.py
+    python figure_code/make_figures.py
 """
 import csv
 import glob
