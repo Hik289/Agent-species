@@ -16,6 +16,9 @@ Steps
    the white page are set to the page colour. Two separator dots of the theory band that
    sat inside text boxes are restored.
 3. A messy edge junction in the "one species" graph is redrawn as two clean edges.
+4. The title banner is resized to fit its new title: its rounded ends keep their shape,
+   the middle is rescaled with a smooth ramp, and the page colour is restored outside the
+   banner outline.
 
     python clean_artwork.py
 """
@@ -184,6 +187,53 @@ reg = im[oy:oy + h // SS, ox:ox + w // SS]
 for c in range(3):
     reg[..., c] = reg[..., c] * (1 - alpha) + INK[c] * alpha
 im[oy:oy + h // SS, ox:ox + w // SS] = reg
+im = np.clip(im, 0, 255).astype(np.uint8).astype(np.float32)
+
+# ---------------------------------------------------------------- 4. resize the title banner
+BL, BR, BY = 565, 1297, 90         # banner columns (with its halo) and its last row
+EXTRA, CAP, RAMP = -277, 60, 90    # change in width; unscaled ends; ramp to the full scale
+ban = im[0:BY, BL:BR]
+Wo = ban.shape[1]
+Wn = Wo + EXTRA
+u = np.arange(Wn) + 0.5
+
+
+def stretch_profile(smid):
+    s = np.ones(Wn)
+    for i, x in enumerate(u):
+        d = min(x, Wn - x)                                  # distance to the nearer end
+        if d > CAP:
+            t = min(1.0, (d - CAP) / RAMP)
+            s[i] = 1 + (smid - 1) * (0.5 - 0.5 * np.cos(np.pi * t))
+    return s
+
+
+lo, hi = 0.05, 4.0                                          # middle scale that adds EXTRA
+for _ in range(60):
+    smid = (lo + hi) / 2
+    if (1 / stretch_profile(smid)).sum() < Wo:
+        hi = smid
+    else:
+        lo = smid
+s = stretch_profile((lo + hi) / 2)
+f = np.cumsum(1 / s) - 0.5 / s                              # source column of each new column
+f = f * (Wo - 1) / f[-1]
+xi = np.floor(f).astype(int).clip(0, Wo - 2)
+wt = (f - xi)[None, :, None]
+wide = ban[:, xi] * (1 - wt) + ban[:, xi + 1] * wt
+side = np.concatenate([im[0:BY, 300:BL - 5], im[0:BY, BR + 5:1560]], axis=1)
+page = np.median(side, axis=1)                              # page colour of each row
+dark = lum(wide) < 140
+inside = np.zeros(dark.shape, bool)
+for x in range(Wn):
+    ys = np.where(dark[:, x])[0]
+    if len(ys):
+        inside[ys.min():ys.max() + 1, x] = True
+keep = ndi.binary_dilation(ndi.binary_fill_holes(inside), iterations=2)
+wide = np.where(keep[..., None], wide, page[:, None, :])
+NL = int(round((BL + BR) / 2 - Wn / 2))
+im[0:BY, min(NL, BL) - 8:max(NL + Wn, BR) + 8] = page[:, None, :]
+im[0:BY, NL:NL + Wn] = wide
 
 Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(OUT)
 print("wrote", OUT)

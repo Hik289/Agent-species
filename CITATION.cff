@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this repository, please cite it using the metadata below.
-title: 'On the Origin of Agent Species: When Do Populations of LLM Agents Split Apart?'
+title: 'Agent Species: Compatibility and Isolation in Evolving Populations of LLM Agents'
 type: software
 authors:
 - given-names: Xinyuan

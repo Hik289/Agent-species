@@ -6,7 +6,7 @@ Every label below has an anchor and a slot (free width) in pixels of the artwork
 XeLaTeX pass measures each label at 10 pt; each role then gets the largest size at which
 all of its labels fit their slots, capped by a design size taken from the lettering of the
 original illustration, so sizes are uniform within a role. The second pass writes the
-figure as a PDF (and, if OUT_PNG is set, a 300 dpi PNG preview).
+figure as a PDF and, for the README, as an SVG with the text set as outlines (needs PyMuPDF).
 
 Fonts: Kalam (text; SIL Open Font License, https://fonts.google.com/specimen/Kalam) and
 STIX Two Math (formulas; shipped with TeX Live). Set KALAM_DIR or STIX_DIR if the fonts
@@ -24,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "../.."))
 OUT_PDF = os.path.join(ROOT, "figures", "overview.pdf")
-OUT_PNG = os.path.join(ROOT, "figures", "overview.png")     # None: no preview
+OUT_SVG = os.path.join(ROOT, "figures", "overview.svg")     # None: no SVG
 PRINT_W = 455.24                                            # pt, print width of the figure
 IMG_W, IMG_H = 1862, 845
 S = PRINT_W / IMG_W                                         # pt per pixel
@@ -67,7 +67,7 @@ ROLE = {
 
 # (role, latex, anchor, x px, y px, slot px)
 L = [
-    ("title", "On the Origin of Agent Species", "center", 930, 41, 640),
+    ("title", "Agent Species", "center", 930, 41, 310),
     ("orange", "every checkpoint", "center", 1017, 107, 250),
 
     ("head", "Niches", "center", 158, 124, 170),
@@ -163,15 +163,13 @@ open(os.path.join(HERE, "overview.tex"), "w").write("\n".join(tex) + "\n")
 xelatex("overview.tex")
 os.makedirs(os.path.dirname(OUT_PDF), exist_ok=True)
 shutil.copy(os.path.join(HERE, "overview.pdf"), OUT_PDF)
-if OUT_PNG:
-    try:
-        import fitz  # PyMuPDF
-        fitz.open(OUT_PDF)[0].get_pixmap(dpi=300).save(OUT_PNG)
-    except ImportError:
-        subprocess.run(["pdftoppm", "-r", "300", "-singlefile", "-png", OUT_PDF, OUT_PNG[:-4]], check=True)
+if OUT_SVG:
+    import fitz  # PyMuPDF
+    with open(OUT_SVG, "w", encoding="utf-8") as f:
+        f.write(fitz.open(OUT_PDF)[0].get_svg_image(text_as_path=True))
 for stem in ("_measure", "overview"):
     for ext in ("aux", "log", "pdf", "tex"):
         p = os.path.join(HERE, f"{stem}.{ext}")
         if os.path.exists(p):
             os.remove(p)
-print("wrote", OUT_PDF, "and", OUT_PNG if OUT_PNG else "no preview")
+print("wrote", OUT_PDF, "and", OUT_SVG if OUT_SVG else "no SVG")

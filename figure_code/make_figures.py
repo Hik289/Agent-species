@@ -154,8 +154,9 @@ def fig_theory():
 
     # (a) load against genome size: simulation (dots) and Theorem 1 (lines)
     ax = cv.ax(0.40, yb, 1.60, hh)
-    cv.title(0.02, ty, "a", "Hybrid load vs. genome size")
+    cv.title(0.02, ty, "a", "Hybrid load")
     Ld = np.linspace(2.0, 32.0, 240)
+    a_top = max(sw["alpha_true"] for sw in exp5["all_sweeps"].values())
     for col, tcol, (key, sw) in zip(RAMP, RAMP_TXT, exp5["all_sweeps"].items()):
         a_ = sw["alpha_true"]
         L = np.array([p["L"] for p in sw["sweep"]], float)
@@ -165,7 +166,8 @@ def fig_theory():
         ax.plot(Ld, 0.05 * a_ * Ld * (Ld - 1) / 2, "-", color=col, lw=1.15, zorder=2,
                 solid_capstyle="round")
         ax.scatter(L, obs, s=15, color=col, edgecolor="white", linewidth=0.55, zorder=3)
-        ax.text(33.3, 0.05 * a_ * 32 * 31 / 2, fr"$\alpha={100 * a_:.0f}\%$", fontsize=7.6,
+        lab = fr"$\alpha={100 * a_:.0f}\%$" if a_ == a_top else fr"${100 * a_:.0f}\%$"
+        ax.text(33.3, 0.05 * a_ * 32 * 31 / 2, lab, fontsize=7.6,
                 color=tcol, va="center", ha="left")
     ax.set_xlim(0, 41.5)
     ax.set_xticks([8, 16, 24, 32])
@@ -226,8 +228,6 @@ def fig_theory():
             color=NAVY, lw=1.25, zorder=4)
     ax.scatter(gens, R[0], s=13, color=NAVY, edgecolor="white", linewidth=0.5, zorder=5)
     ax.axvline(t_c, color=AXIS, lw=0.7, ls=(0, (2, 1.6)), zorder=2)
-    ax.text(t_c + 0.7, 1.0, "intervention", fontsize=7.4, color=MID, va="top", ha="left",
-            style="italic")
     ax.text(26.3, 0.57, "unchanged or\npartial edits", fontsize=7.4, color=NAVY,
             va="top", ha="right", linespacing=1.0)
     ax.text(26.3, 0.07, "all DMIs\nremoved", fontsize=7.4, color=CORAL, va="bottom", ha="right",
@@ -308,8 +308,7 @@ def fig_population():
     for x0, x1, c in [(xs[0] + 0.04, xs[0] + w - 0.04, NAVY), (xs[1] + 0.04, xs[5] + w - 0.04, CORAL)]:
         cv.fig.add_artist(Line2D([x0 / cv.w, x1 / cv.w], [ly / cv.h, ly / cv.h], color=c, lw=0.8,
                                  alpha=0.55, transform=cv.fig.transFigure))
-    cv.text(mid, 0.035, "Generation", ha="center", va="bottom", fontsize=8.4)
-    cv.text(xs[0] + w / 2, 0.035, "Generation", ha="center", va="bottom", fontsize=8.4)
+    cv.text((xs[0] + xs[5] + w) / 2, 0.035, "Generation", ha="center", va="bottom", fontsize=8.4)
     cv.save("population_isolation")
 
 
@@ -357,7 +356,7 @@ def fig_model_exchange():
     # (a) success against cost per success on the 250 held-out tasks
     AR = r"$\rightarrow$"
     ax = cv.ax(0.42, yb, 2.66, hh)
-    cv.title(0.02, ty, "a", "Success against cost on 250 held-out tasks")
+    cv.title(0.02, ty, "a", "250 held-out tasks")
     full = {k: v for k, v in cells.items() if v["n"] == 250}
     front = pareto([(100 * v["cop"], v["sr"], k) for k, v in full.items()])
     fx = [f[0] for f in front]
@@ -404,7 +403,7 @@ def fig_model_exchange():
     ax.minorticks_off()
     ax.set_ylim(62, 100)
     ax.set_yticks([65, 75, 85, 95])
-    ax.set_xlabel("Cost per success (¢, log scale)")
+    ax.set_xlabel("Cost per success (¢)")
     ax.set_ylabel("Success (%)")
     ax.legend(handles=[Line2D([], [], color=GRAY, ls=(0, (3, 2)), lw=0.9, label="Pareto front"),
                        Line2D([], [], marker="o", ls="", ms=4.0, color=GRAY, mec="white", mew=0.5,
@@ -424,7 +423,7 @@ def fig_model_exchange():
     x0 = 4.02
     y0 = yb
     ax = cv.ax(x0, y0, 4.95 * cw, 4.95 * ch)
-    cv.title(3.42, ty, "b", "Success (%) by role (135 seen tasks)")
+    cv.title(3.42, ty, "b", "Success (%), 135 seen tasks")
     cmap = LinearSegmentedColormap.from_list("b", ["#F6F9FC", "#CFE0F1", "#86B0DA", "#3A73AE"])
     ax.imshow(M, cmap=cmap, vmin=60, vmax=97, aspect="auto", extent=(-0.5, 3.5, 3.5, -0.5))
     for i in range(4):
@@ -463,7 +462,7 @@ def fig_model_exchange():
 def fig_repair():
     rows = rows_csv(f"{DATA}/repair/overclaims.csv")
     tiers = [("T1_cosmetic", "Cosmetic"), ("T2_nearmiss", "Near miss"), ("T3_genuine", "Genuine")]
-    modes = [("labeled", "type names visible", SKY), ("blinded", "type names masked", NAVY)]
+    modes = [("labeled", "names visible", SKY), ("blinded", "names masked", NAVY)]
     cv = Canvas(COL_W, 1.42)
     ax = cv.ax(0.44, 0.34, COL_W - 0.52, 0.96)
     x = np.arange(len(tiers))
@@ -484,7 +483,7 @@ def fig_repair():
             ax.text(xi, h + 3.0, f"{v:.0f}", ha="center", va="bottom", fontsize=7.6, color=INK)
     ax.set_xticks(x)
     ax.set_xticklabels([t[1] for t in tiers])
-    ax.set_xlabel("Severity of the interface mismatch")
+    ax.set_xlabel("Mismatch severity")
     ax.set_ylabel("Over-claimed (%)")
     ax.set_ylim(0, 114)
     ax.set_yticks([0, 50, 100])

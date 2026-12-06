@@ -1,17 +1,17 @@
 <div align="center">
 
-# On the Origin of Agent Species
+# Agent Species
 
-### When Do Populations of LLM Agents Split Apart?
+### Compatibility and Isolation in Evolving Populations of LLM Agents
 
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](#-reproducing-the-results) [![Data released](https://img.shields.io/badge/Data-Released-1F4E79)](data/) [![Reproduce offline](https://img.shields.io/badge/Reproduce-No%20API%20calls-D2615C)](#-reproducing-the-results) [![MIT license](https://img.shields.io/badge/License-MIT-2E8B74)](LICENSE)
 
 </div>
 
 <p align="center">
-  <img src="figures/overview.png" width="100%" alt="Overview: agents from three niches share one LLM and evolve; crossing two lineages joins modules from different parents; the offspring assay scores the hybrids at every checkpoint and asks whether the population has split into species; hybrids under soft, strict, and evolving interfaces, and the model exchange; the main results of Epistatic Speciation Theory.">
+  <img src="figures/overview.svg" width="100%" alt="Overview: agents from three niches share one LLM and evolve; crossing two lineages joins modules from different parents; the offspring assay scores the hybrids at every checkpoint and asks whether the population has split into species; hybrids under soft, strict, and evolving interfaces, and the model exchange; the main results of Epistatic Speciation Theory.">
 </p>
-<p><sub><b>Overview.</b> Agents from three niches share one LLM and evolve; crossing two lineages joins modules from different parents, and the offspring assay scores the hybrids at every checkpoint to decide whether the population has split into species. Lower row: hybrids under each kind of interface, and the model exchange. Bottom band: the main results of Epistatic Speciation Theory. <a href="figures/overview.pdf">Vector PDF</a></sub></p>
+<p><sub><b>Overview.</b> Agents from three niches share one LLM and evolve; crossing two lineages joins modules from different parents, and the offspring assay scores the hybrids at every checkpoint to decide whether the population has split into species. Lower row: hybrids under each kind of interface, and the model exchange. Bottom band: the main results of Epistatic Speciation Theory.</sub></p>
 
 ## 🔥 News
 
@@ -216,7 +216,7 @@ Agent-species/
 │   ├── repair/             over-claimed repairs with cluster-bootstrap intervals
 │   └── evo_runs/           saved design-search runs with checksums
 ├── figure_code/            audit and plotting scripts; overview/ typesets the overview figure
-└── figures/                every figure as a vector PDF and a PNG preview
+└── figures/                every figure as a vector PDF, with the SVG or PNG copy shown in this README
 ```
 
 Each data folder is described in [`data/README.md`](data/README.md).
@@ -227,7 +227,7 @@ If you find this work useful, please cite:
 
 ```bibtex
 @misc{song2026agentspecies,
-  title        = {On the Origin of Agent Species: When Do Populations of {LLM} Agents Split Apart?},
+  title        = {Agent Species: Compatibility and Isolation in Evolving Populations of {LLM} Agents},
   author       = {Song, Xinyuan},
   year         = {2026},
   howpublished = {\url{https://github.com/Hik289/Agent-species}}
