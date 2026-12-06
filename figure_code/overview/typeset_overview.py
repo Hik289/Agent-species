@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Typeset the labels of the overview figure as selectable vector text.
+"""Typeset the labels of the overview figure (Figure 1) as selectable vector text.
 
-The artwork (artwork.png, 1838 x 856 px) carries no text. Every label below has an
-anchor and a slot (free width) in pixels of the artwork. A first XeLaTeX pass
-measures each label at 10 pt; each role then gets the largest size at which all of
-its labels fit their slots, capped by a design size, so sizes are uniform within a
-role. The second pass writes figures/overview.pdf and the PNG preview.
+The artwork (artwork.png, 1862 x 845 px, written by clean_artwork.py) carries no text.
+Every label below has an anchor and a slot (free width) in pixels of the artwork. A first
+XeLaTeX pass measures each label at 10 pt; each role then gets the largest size at which
+all of its labels fit their slots, capped by a design size taken from the lettering of the
+original illustration, so sizes are uniform within a role. The second pass writes the
+figure as a PDF (and, if OUT_PNG is set, a 300 dpi PNG preview).
 
-Fonts: Kalam (text; SIL Open Font License, https://fonts.google.com/specimen/Kalam)
-and STIX Two Math (formulas; shipped with TeX Live). Set KALAM_DIR or STIX_DIR if the
-fonts live elsewhere.
+Fonts: Kalam (text; SIL Open Font License, https://fonts.google.com/specimen/Kalam) and
+STIX Two Math (formulas; shipped with TeX Live). Set KALAM_DIR or STIX_DIR if the fonts
+live elsewhere. Needs XeLaTeX.
 
-    python figure_code/overview/typeset_overview.py
+    python typeset_overview.py
 """
 import glob
 import os
@@ -22,9 +23,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "../.."))
-PRINT_W = 455.24                       # pt, the paper's text width
-IMG_W, IMG_H = 1838, 856
-S = PRINT_W / IMG_W                    # pt per pixel
+OUT_PDF = os.path.join(ROOT, "figures", "overview.pdf")
+OUT_PNG = os.path.join(ROOT, "figures", "overview.png")     # None: no preview
+PRINT_W = 455.24                                            # pt, the paper's text width
+IMG_W, IMG_H = 1862, 845
+S = PRINT_W / IMG_W                                         # pt per pixel
 
 
 def font_dir(env, pattern, hints):
@@ -33,91 +36,84 @@ def font_dir(env, pattern, hints):
     for h in hints:
         hit = glob.glob(os.path.join(os.path.expanduser(h), pattern))
         if hit:
-            return os.path.dirname(hit[0]) + "/"
+            return os.path.dirname(sorted(hit)[-1]) + "/"
     sys.exit(f"Cannot find {pattern}; set {env} to the folder that contains it.")
 
 
 KD = font_dir("KALAM_DIR", "Kalam-Regular.ttf",
               ["~/Library/Fonts", "/Library/Fonts", "/usr/share/fonts/truetype/kalam",
-               "/usr/share/fonts/truetype/google-fonts",
+               "/usr/share/fonts/truetype/google-fonts", "~/.fonts", "~/.local/share/fonts",
                "/Applications/Mathematica.app/Contents/SystemFiles/Fonts/TrueType"])
 FD = font_dir("STIX_DIR", "STIXTwoMath-Regular.otf",
               ["/usr/local/texlive/*/texmf-dist/fonts/opentype/public/stix2-otf",
                "/usr/share/texlive/texmf-dist/fonts/opentype/public/stix2-otf",
+               "/usr/share/texmf/fonts/opentype/public/stix2-otf",
                "~/Library/Fonts", "/Library/Fonts"])
 
-# role: (font switch, design size cap in pt, leading factor)
+# role: (font switch, colour, design size cap in pt)
 ROLE = {
-    "head":   (r"\kalamB", 13.0, 1.10),
-    "band":   (r"\kalamB", 10.6, 1.02),
-    "lab":    (r"\kalamB", 8.0, 1.10),
-    "card":   (r"\kalamB", 8.4, 1.10),
-    "pill":   (r"\kalamB", 7.8, 1.10),
-    "code":   (r"\kalamB", 7.2, 1.10),
-    "check":  (r"\kalamR", 7.8, 1.10),
-    "res1":   (r"\kalamB", 7.9, 1.10),
-    "res2":   (r"\kalamR", 7.9, 1.10),
-    "chip":   (r"\kalamB", 7.2, 1.22),
-    "rii":    (r"", 6.9, 1.10),
-    "legend": (r"\kalamR", 7.6, 1.10),
+    "title":  (r"\kalamB", "ink", 12.6),
+    "orange": (r"\kalamB", "orng", 8.6),
+    "head":   (r"\kalamB", "ink", 9.0),
+    "sub":    (r"\kalamB", "ink", 8.4),
+    "lab":    (r"\kalamB", "ink", 6.3),
+    "call":   (r"\kalamB", "ink", 6.0),
+    "pill":   (r"\kalamB", "ink", 7.8),
+    "code":   (r"\kalamB", "ink", 7.0),
+    "band":   (r"\kalamB", "ink", 9.0),
+    "chip":   (r"\kalamB", "ink", 8.2),
+    "rii":    (r"",        "ink", 8.4),
 }
 
 # (role, latex, anchor, x px, y px, slot px)
 L = [
-    ("head", "Evolve agents", "center", 247, 53, 330),
-    ("head", "Cross two lineages", "center", 708, 52, 370),
-    ("head", "Offspring assay", "center", 1172, 55, 350),
-    ("head", "What we find", "center", 1620, 50, 330),
+    ("title", "On the Origin of Agent Species", "center", 930, 41, 640),
+    ("orange", "every checkpoint", "center", 1017, 107, 250),
 
-    ("lab", "population", "center", 299, 134, 132),
-    ("lab", "planning", "center", 68, 219, 106),
-    ("lab", "memory", "center", 69, 337, 106),
-    ("lab", "QA", "center", 64, 452, 96),
-    ("lab", r"genome $g$", "west", 368, 527, 118),
-    ("lab", r"interface $e$", "west", 368, 597, 122),
-    ("lab", r"parent $a$", "center", 548, 317, 118),
-    ("lab", r"parent $b$", "center", 688, 318, 118),
-    ("lab", r"hybrid", "center", 838, 318, 118),
-    ("lab", "free-text plan", "center", 595, 501, 168),
-    ("lab", "score", "center", 1339, 210, 80),
-    ("lab", r"compatibility $K$", "center", 1068, 248, 186),
-    ("lab", "lineages", "center", 1287, 259, 120),
+    ("head", "Niches", "center", 158, 124, 170),
+    ("head", "Shared LLM", "center", 115, 312, 190),
+    ("head", r"Agent genome $g$", "center", 157, 498, 250),
+    ("head", "Evolve", "center", 519, 172, 300),
+    ("head", r"Cross lineages\enspace$a\otimes b$", "center", 889, 177, 310),
+    ("head", "Offspring assay", "center", 1326, 175, 400),
+    ("head", "Species?", "center", 1727, 176, 220),
 
-    ("card", "soft interface", "center", 596, 378, 175),
-    ("card", "strict interface", "center", 814, 378, 180),
-    ("card", "species?", "center", 1170, 534, 200),
+    ("sub", "Soft interface", "center", 544, 569, 300),
+    ("sub", "Strict interface", "center", 903, 569, 300),
+    ("sub", "Evolving interface", "center", 1253, 573, 300),
+    ("sub", "Plan once, act cheap", "center", 1612, 570, 320),
 
-    ("pill", "select", "center", 141, 520, 92),
-    ("pill", "mutate", "center", 62, 630, 84),
-    ("pill", "recombine", "center", 194, 630, 108),
-    ("pill", "hybrid works", "center", 596, 640, 136),
-    ("pill", "hybrid fails", "center", 820, 640, 132),
-    ("code", r"Plan\{steps\}", "center", 794, 452, 122),
+    ("lab", "planning", "center", 62, 244, 108),
+    ("lab", "memory", "center", 166, 244, 96),
+    ("lab", "QA", "center", 251, 242, 64),
+    ("lab", "select", "center", 395, 474, 86),
+    ("lab", "mutate", "center", 491, 474, 88),
+    ("lab", "recombine", "center", 615, 474, 124),
+    ("lab", r"parent $a$", "center", 801, 316, 116),
+    ("lab", r"parent $b$", "center", 802, 459, 116),
+    ("lab", "hybrid", "center", 981, 406, 104),
+    ("lab", "score", "center", 1246, 328, 86),
+    ("lab", r"$K$", "center", 1361, 351, 44),
+    ("lab", "lineages", "center", 1502, 358, 104),
+    ("lab", "one species", "center", 1720, 316, 170),
+    ("lab", "barrier", "center", 1721, 456, 124),
+    ("call", "module", "west", 205, 591, 90),
+    ("call", r"interface $e$", "west", 204, 663, 106),
 
-    ("check", "compatible within", "west", 1080, 570, 220),
-    ("check", "isolated between", "west", 1080, 601, 220),
-    ("check", "persistent", "west", 1080, 633, 220),
-    ("check", "divergent", "west", 1080, 664, 220),
+    ("pill", "hybrid works", "center", 543, 713, 210),
+    ("pill", "hybrid fails", "center", 903, 712, 210),
+    ("pill", "barrier fades", "center", 1254, 710, 210),
+    ("pill", r"5$\times$ cheaper", "center", 1614, 712, 210),
+    ("code", r"Plan\{steps\}", "center", 834, 639, 136),
 
-    ("res1", "spontaneous evolution", "west", 1578, 153, 240),
-    ("res2", "one species", "west", 1578, 193, 236),
-    ("res1", "fixed strict interfaces", "west", 1578, 292, 240),
-    ("res2", "lasting barrier", "west", 1578, 334, 236),
-    ("res1", "evolving interfaces", "west", 1582, 438, 222),
-    ("res2", "barrier fades", "west", 1582, 474, 222),
-    ("res1", "plan once, act cheap", "west", 1582, 585, 238),
-    ("res2", r"better, 5$\times$ cheaper", "west", 1582, 622, 238),
+    ("band", "Epistatic Speciation Theory", "center", 231, 803, 400),
+    ("chip", r"$K=\bar f-\Lambda$", "center", 556, 803, 160),
+    ("chip", r"$\symup{RII}$ grows with $L^2$", "center", 810, 803, 245),
+    ("chip", r"soft: $\symup{RII}\le\varepsilon\,|\partial Q|/\tilde f$", "center", 1121, 803, 272),
+    ("chip", r"strict: $\symup{RII}=1$", "center", 1411, 803, 205),
+    ("chip", r"concave $f\Rightarrow\symup{RII}\le0$", "center", 1701, 803, 262),
 
-    ("band", r"Epistatic\\Speciation Theory", "west", 36, 778, 290),
-    ("chip", r"hybrid load\\{\normalfont$K(a,b)=\bar f-\Lambda$}", "center", 553, 777, 220),
-    ("chip", r"soft vs.\ strict interfaces\\{\normalfont$\symup{RII}\le\varepsilon\,|\partial Q|/\tilde f$\enspace vs.\enspace$\symup{RII}=1$}", "center", 978, 777, 350),
-    ("chip", r"smooth landscapes\\{\normalfont$f$ concave\enspace$\Rightarrow$\enspace$\symup{RII}\le0$}", "center", 1450, 777, 268),
-
-    ("rii", r"$\symup{RII}=1-\dfrac{K_{AB}}{\sqrt{K_{AA}\,K_{BB}}}$", "center", 1172, 462, 290),
-
-    ("legend", "evolution", "west", 1712, 741, 98),
-    ("legend", "crossover", "west", 1712, 775, 98),
-    ("legend", "assay", "west", 1712, 808, 98),
+    ("rii", r"$\symup{RII}=1-\dfrac{K_{AB}}{\sqrt{K_{AA}\,K_{BB}}}$", "center", 1332, 440, 268),
 ]
 
 PRE = [r"\usepackage{amsmath}",
@@ -134,55 +130,48 @@ def xelatex(name):
                    cwd=HERE, stdout=subprocess.DEVNULL, check=True)
 
 
-# ---- pass 1: measure every line of every label at 10 pt
+# ---- pass 1: measure every label at 10 pt
 meas = [r"\documentclass{article}"] + PRE + [r"\begin{document}", r"\newlength\w"]
 for k, (role, t, *_r) in enumerate(L):
-    font = ROLE[role][0]
-    for j, ln in enumerate(t.split(r"\\")):
-        meas.append(r"\settowidth\w{%s\fontsize{10}{12}\selectfont %s}\typeout{W %d %d \the\w}" % (font, ln, k, j))
+    meas.append(r"\settowidth\w{%s\fontsize{10}{12}\selectfont %s}\typeout{W %d \the\w}" % (ROLE[role][0], t, k))
 meas += [r"\end{document}"]
 open(os.path.join(HERE, "_measure.tex"), "w").write("\n".join(meas) + "\n")
 xelatex("_measure.tex")
-width10 = {}
-for m in re.finditer(r"W (\d+) (\d+) ([\d.]+)pt", open(os.path.join(HERE, "_measure.log")).read()):
-    k = int(m.group(1))
-    width10[k] = max(width10.get(k, 0.0), float(m.group(3)))
-
+width10 = {int(m.group(1)): float(m.group(2))
+           for m in re.finditer(r"W (\d+) ([\d.]+)pt", open(os.path.join(HERE, "_measure.log")).read())}
 size = {}
-for role, (_, cap, _l) in ROLE.items():
+for role, (_, _c, cap) in ROLE.items():
     fits = [10 * slot * S / width10[k] for k, (r, t, a, x, y, slot) in enumerate(L) if r == role]
     if fits:
         size[role] = min(cap, min(fits))
-size["res1"] = size["res2"] = min(size["res1"], size["res2"])
 
 # ---- pass 2: the figure
 tex = [r"\documentclass[tikz,border=0pt]{standalone}"] + PRE + [
-    r"\definecolor{ink}{HTML}{1B2232}",
+    r"\definecolor{ink}{HTML}{10162B}",
+    r"\definecolor{orng}{HTML}{EE5A16}",
     r"\begin{document}",
     r"\begin{tikzpicture}[x=1pt,y=-1pt]",
     r"\node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[width=%.3fpt]{artwork.png}};" % PRINT_W,
     r"\useasboundingbox (0,0) rectangle (%.3f,%.3f);" % (PRINT_W, IMG_H * S)]
 for role, t, anchor, x, y, slot in L:
-    font, _, lf = ROLE[role]
+    font, col, _ = ROLE[role]
     sz = size[role]
-    align = "left" if anchor == "west" else "center"
-    tex.append(r"\node[anchor=%s,inner sep=0,text=ink,font=%s\fontsize{%.2f}{%.2f}\selectfont,align=%s] at (%.2f,%.2f) {%s};"
-               % (anchor, font, sz, sz * lf, align, x * S, y * S, t))
+    tex.append(r"\node[anchor=%s,inner sep=0,text=%s,font=%s\fontsize{%.2f}{%.2f}\selectfont] at (%.2f,%.2f) {%s};"
+               % (anchor, col, font, sz, sz * 1.1, x * S, y * S, t))
 tex += [r"\end{tikzpicture}", r"\end{document}"]
 open(os.path.join(HERE, "overview.tex"), "w").write("\n".join(tex) + "\n")
 xelatex("overview.tex")
-shutil.copy(os.path.join(HERE, "overview.pdf"), os.path.join(ROOT, "figures", "overview.pdf"))
-try:
-    import fitz  # PyMuPDF
-    fitz.open(os.path.join(ROOT, "figures", "overview.pdf"))[0].get_pixmap(dpi=300).save(
-        os.path.join(ROOT, "figures", "overview.png"))
-except ImportError:
-    subprocess.run(["pdftoppm", "-r", "300", "-singlefile", "-png",
-                    os.path.join(ROOT, "figures", "overview.pdf"), os.path.join(ROOT, "figures", "overview")], check=True)
-for ext in ("aux", "log", "pdf", "tex"):
-    for stem in ("_measure", "overview"):
+os.makedirs(os.path.dirname(OUT_PDF), exist_ok=True)
+shutil.copy(os.path.join(HERE, "overview.pdf"), OUT_PDF)
+if OUT_PNG:
+    try:
+        import fitz  # PyMuPDF
+        fitz.open(OUT_PDF)[0].get_pixmap(dpi=300).save(OUT_PNG)
+    except ImportError:
+        subprocess.run(["pdftoppm", "-r", "300", "-singlefile", "-png", OUT_PDF, OUT_PNG[:-4]], check=True)
+for stem in ("_measure", "overview"):
+    for ext in ("aux", "log", "pdf", "tex"):
         p = os.path.join(HERE, f"{stem}.{ext}")
         if os.path.exists(p):
             os.remove(p)
-print({r: round(v, 2) for r, v in size.items()})
-print("wrote figures/overview.pdf and figures/overview.png")
+print("wrote", OUT_PDF, "and", OUT_PNG if OUT_PNG else "no preview")

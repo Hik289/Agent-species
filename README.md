@@ -9,13 +9,13 @@
 </div>
 
 <p align="center">
-  <img src="figures/overview.png" width="100%" alt="Overview: agents evolve in several niches; crossing two lineages joins modules across a soft or a strict interface; the offspring assay scores hybrids, builds the compatibility matrix K, and groups agents into lineages; Epistatic Speciation Theory and the main findings.">
+  <img src="figures/overview.png" width="100%" alt="Overview: agents from three niches share one LLM and evolve; crossing two lineages joins modules from different parents; the offspring assay scores the hybrids at every checkpoint and asks whether the population has split into species; hybrids under soft, strict, and evolving interfaces, and the model exchange; the main results of Epistatic Speciation Theory.">
 </p>
-<p><sub><b>Overview.</b> Agents evolve in several niches; crossing two lineages joins modules from different parents across a soft or a strict interface; the offspring assay scores the hybrids, builds the compatibility matrix <i>K</i>, and groups the agents into lineages. The bottom band summarizes Epistatic Speciation Theory, and the right column our findings. <a href="figures/overview.pdf">Vector PDF</a></sub></p>
+<p><sub><b>Overview.</b> Agents from three niches share one LLM and evolve; crossing two lineages joins modules from different parents, and the offspring assay scores the hybrids at every checkpoint to decide whether the population has split into species. Lower row: hybrids under each kind of interface, and the model exchange. Bottom band: the main results of Epistatic Speciation Theory. <a href="figures/overview.pdf">Vector PDF</a></sub></p>
 
 ## 🔥 News
 
-- **[2026-12-05]** 🚀 Recent commit: new overview figure, Epistatic Speciation Theory, and every result of the paper, with the data and scripts that redraw each figure.
+- **[2026-12-05]** 🚀 Recent commit: redrawn overview figure, Epistatic Speciation Theory, and every result of the paper with what explains it, together with the data and scripts that redraw each figure.
 
 ## 💡 TL;DR
 
@@ -79,7 +79,9 @@ Corollary 1 assumes that every pair of modules interacts and that the parents ar
 </p>
 <p><sub><b>Synthetic populations.</b> (a) Hybrid load against genome size <i>L</i> for four interaction strengths α: simulation (dots) and Theorem 1 (lines). (b) Variance in hybrid loss explained by each distance between the parents, over 1,770 pairs. (c) Isolation index around an intervention after generation 12; the band spans the unchanged run and four partial edits.</sub></p>
 
-In populations whose incompatibilities are known, the measured load follows the quadratic snowball, fits recover every interaction strength ($`\hat\alpha`$ of 4.8, 9.8, 14.9, and 19.9% for $`\alpha`$ of 5, 10, 15, and 20%), and the predicted threshold lies within two modules of the observed one. Distances between the parents' modules explain nearly all of the variation in hybrid loss, whereas distances between their behaviors or niches explain little. More gene flow and partial edits leave an existing barrier intact; removing every DMI dissolves it by the next assay.
+In populations whose incompatibilities are known, the measured load follows the quadratic snowball: every added module interacts with those already present, so the number of interactions a cross can sever grows with the square of the genome size, and stronger interactions only steepen the same parabola. Fits recover every interaction strength ($`\hat\alpha`$ of 4.8, 9.8, 14.9, and 19.9% for $`\alpha`$ of 5, 10, 15, and 20%), and the predicted threshold, which tells a designer how large a genome can grow before isolation becomes detectable, lies within two modules of the observed one.
+
+Distances between the parents' modules explain nearly all of the variation in hybrid loss, whereas distances between their behaviors or niches explain little: agents that behave differently can still carry compatible modules, so behavioral diversity is a poor guide to isolation. More gene flow and partial edits leave an existing barrier intact, because isolation grows with the load and neither removes the incompatible pairs; removing every DMI dissolves the barrier by the next assay.
 
 ### Only fixed hard interfaces keep a barrier
 
@@ -100,7 +102,9 @@ In populations whose incompatibilities are known, the measured load follows the 
 
 </div>
 
-Agents evolve in three niches: PlanBench Blocksworld for planning, LoCoMo for long-term memory, and HotpotQA for multi-hop retrieval QA. Selection toward different niches never splits a population, not even under six interventions designed to push lineages apart. A planted barrier between strictly typed lineages is found at every checkpoint, so a single cluster reflects offspring that work rather than an insensitive assay. Once the interfaces may evolve, every barrier fades: each evolving population merges into one cluster between generations 15 and 30. *Passed* counts the twelve threshold settings of the post-hoc cluster checks under which some group passes.
+Agents evolve in three niches: PlanBench Blocksworld for planning, LoCoMo for long-term memory, and HotpotQA for multi-hop retrieval QA. Selection toward different niches never splits a population, not even under six interventions designed to push lineages apart: lineages that never meet during evolution still produce working hybrids, because the shared model can read the messages that pass between their modules. A specialized hybrid mixes two strategies and loses part of its score, but it still runs.
+
+A planted barrier between strictly typed lineages is found at every checkpoint, so a single cluster reflects offspring that work rather than an insensitive assay; the strict check rejects a mismatched message before the shared model can read it, and every cross that severs a typed edge fails. Once the interfaces may evolve, every barrier fades between generations 15 and 30: migration carries modules across lineages, type drift keeps altering the type suffixes, and an edge whose two suffixes match runs again. *Passed* counts the twelve threshold settings of the post-hoc cluster checks under which some group passes.
 
 ### Agents cannot judge compatibility
 
@@ -139,14 +143,28 @@ Because modules stay compatible, models from different vendors can share one wor
 
 </div>
 
-Planning once is both the most accurate and the cheapest coordination rule we tested. With a cheap executor from another vendor, an Opus planner solves significantly more held-out tasks than single Opus (exact McNemar test, *p* < 0.05) at a fifth of its cost per success, and it lies on the Pareto front that single Opus misses. The executor moves success more than the planner, yet an Opus plan gives every executor its best score, and all gains come from the costliest quarter of episodes.
+Planning once is both the most accurate and the cheapest coordination rule we tested: one plan gives the executor a consistent goal for the whole episode, whereas rules that consult models at every turn pay for each call and end up less accurate. With a cheap executor from another vendor, an Opus planner solves significantly more held-out tasks than single Opus (exact McNemar test, *p* < 0.05) at a fifth of its cost per success, and it lies on the Pareto front that single Opus misses. The planner runs once per episode and the executor at every turn, so the executor dominates the bill while the plan carries much of the judgment: expensive models pay off in the role that runs once.
 
-<p align="center">
-  <img src="figures/ablations.png" width="48%" alt="Ablations on the 135 seen tasks: the plan and the executor context.">
-</p>
-<p><sub><b>Ablations on the 135 seen tasks.</b> Success (%) of (a) a single agent and of pipelines with an empty or a real plan, and (b) a degraded single agent with the action history, the full context, or both restored.</sub></p>
+The executor moves success more than the planner, because it acts at every turn and its mistakes accumulate over an episode, yet an Opus plan gives every executor its best score. All gains come from the costliest quarter of episodes, the long episodes in which a single agent most often fails.
 
-A planner that writes an empty strategy performs like no planner at all, so the gain comes from the plan rather than from the extra stage; the executor, in turn, needs both its action history and its full context.
+<div align="center">
+
+| Configuration | Success (%) ↑ | Change (points) |
+|:--|:--:|:--:|
+| *The plan: Opus in both roles* | | |
+| No planner (single agent) | 88.1 | 0.0 |
+| Empty plan | 87.4 | −0.7 |
+| **Real plan (ours)** | **94.1** | **+5.9** |
+| *The context: degraded single Opus* | | |
+| Nothing restored | 59.3 | 0.0 |
+| History restored | 56.3 | −3.0 |
+| Full context restored | 60.0 | +0.7 |
+| Both restored | **87.4** | +28.1 |
+
+</div>
+<p><sub><b>Ablations on the 135 seen tasks.</b> Top: a single agent and pipelines with an empty or a real plan. Bottom: a degraded single agent with its action history, its full context, or both restored. Change: difference from the first row of each block.</sub></p>
+
+A planner that writes an empty strategy performs like no planner at all, so the gain comes from the content of the plan rather than from the extra stage. In a degraded single-agent harness, restoring both the action history and the full context recovers nearly all of the lost accuracy, whereas either alone does not: the history tells the executor what it has already tried, and the full context keeps the whole strategy in view.
 
 ## 🔧 Reproducing the Paper
 
@@ -174,14 +192,13 @@ Opus → Opus      238/250   22.6¢ per success
 
 | Figure | Script | Data |
 |:--|:--|:--|
-| Overview | [`figure_code/overview/typeset_overview.py`](figure_code/overview/typeset_overview.py) | [`figure_code/overview/artwork.png`](figure_code/overview/artwork.png) |
+| Overview | [`figure_code/overview/clean_artwork.py`](figure_code/overview/clean_artwork.py), [`typeset_overview.py`](figure_code/overview/typeset_overview.py) | [`figure_code/overview/artwork_raw.png`](figure_code/overview/artwork_raw.png) |
 | Synthetic populations | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/synthetic/`](data/synthetic/) |
 | Isolation of the populations | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/populations/`](data/populations/) |
 | Over-claimed repairs | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/repair/`](data/repair/) |
 | Model exchange | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | [`data/matrix_cells/`](data/matrix_cells/), [`data/baselines/`](data/baselines/) |
-| Ablations | [`figure_code/make_paper_figures.py`](figure_code/make_paper_figures.py) | aggregates in the script |
 
-The overview is a hand-drawn illustration whose labels are typeset as selectable vector text; rebuilding it needs XeLaTeX with the [Kalam](https://fonts.google.com/specimen/Kalam) and STIX Two fonts. More plots and the full list of scripts are in [`figure_code/`](figure_code/README.md).
+The overview is an illustration in a hand-drawn style: [`clean_artwork.py`](figure_code/overview/clean_artwork.py) removes its lettering, and [`typeset_overview.py`](figure_code/overview/typeset_overview.py) sets every label as selectable vector text, which needs XeLaTeX with the [Kalam](https://fonts.google.com/specimen/Kalam) and STIX Two fonts. More plots and the full list of scripts are in [`figure_code/`](figure_code/README.md).
 
 **Running new experiments.** The experiment code in [`code/`](code/README.md) needs the benchmark datasets ([ALFWorld](https://alfworld.github.io/), [PlanBench](https://github.com/karthikv792/LLMs-Planning), [LoCoMo](https://snap-research.github.io/locomo/), [HotpotQA](https://hotpotqa.github.io/)), model API access, and the packages in [`code/requirements.txt`](code/requirements.txt). Copy [`.env.example`](.env.example) to `.env` and fill in the variables your run needs.
 

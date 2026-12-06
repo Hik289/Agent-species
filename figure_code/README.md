@@ -18,13 +18,13 @@ python figure_code/make_paper_figures.py   # redraw the data figures of the pape
 | `population_isolation` | Isolation index of the six hard-interface populations, with the twelve controls |
 | `repair_overclaims` | Repairs the agent reports as working although an executable check rejects them |
 | `model_exchange` | Success against cost per success, and success of all sixteen planner→executor pairings |
-| `ablations` | The plan and the executor context |
 
 ## Overview figure
 
-The overview is a hand-drawn illustration, [`overview/artwork.png`](overview/artwork.png), whose labels are typeset as selectable vector text by [`overview/typeset_overview.py`](overview/typeset_overview.py). Each label has an anchor and a free width in pixels of the artwork; all labels of one role share the largest size at which every one of them fits. The script needs XeLaTeX, the [Kalam](https://fonts.google.com/specimen/Kalam) font (SIL Open Font License), and STIX Two Math. Set `KALAM_DIR` or `STIX_DIR` if the fonts are not found.
+The overview starts from an illustration in a hand-drawn style, [`overview/artwork_raw.png`](overview/artwork_raw.png). [`overview/clean_artwork.py`](overview/clean_artwork.py) erases its lettering, using the text boxes in [`overview/ocr.json`](overview/ocr.json), and writes [`overview/artwork.png`](overview/artwork.png). [`overview/typeset_overview.py`](overview/typeset_overview.py) then sets every label as selectable vector text: each label has an anchor and a free width in pixels of the artwork, and all labels of one role share the largest size at which every one of them fits. Cleaning needs Pillow and SciPy; typesetting needs XeLaTeX, the [Kalam](https://fonts.google.com/specimen/Kalam) font (SIL Open Font License), and STIX Two Math. Set `KALAM_DIR` or `STIX_DIR` if the fonts are not found.
 
 ```bash
+python figure_code/overview/clean_artwork.py      # writes figure_code/overview/artwork.png
 python figure_code/overview/typeset_overview.py   # writes figures/overview.pdf and figures/overview.png
 ```
 

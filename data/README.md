@@ -19,10 +19,10 @@ Each result file lists the outcome of every task in a fixed order: `per_task` (1
 
 | Run IDs | Population |
 |:--|:--|
-| `exp1_cell3_v17` | Positive control: three seeded lineages with fixed strict interfaces |
+| `exp1_cell3_v17` | Positive control: three planted lineages with fixed strict interfaces |
 | `exp1_cell3_v18`, `exp1_cell3_v19` | Hard interfaces with mild evolution |
 | `exp1_5_high_migration` | Hard interfaces with high migration |
-| `exp1_exp12` | Hard interfaces seeded with two lineages in two niches |
+| `exp1_exp12` | Hard interfaces starting from two lineages in two niches |
 | `exp7c_uniform` | Hard interfaces with uniform crossover |
 | `exp1_cell3`, `exp1_cell3_v3_2`, `exp1_cell3_v4`, `exp1_cell3_v7`, `exp1_cell3_v15`, `exp1_cell3_v16`, `m5_anchor4` | Spontaneous variants |
 | `exp2_b1`, `exp2_b3`, `exp2_b4`, `exp2_b5` | Soft-interface controls |

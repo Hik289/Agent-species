@@ -2,17 +2,17 @@
 """Redraw the data figures of the paper from the released results.
 
 Inputs (all under data/):
-  synthetic/load_sweep.json        hybrid load against genome size (Figure 2a, Table 2)
+  synthetic/load_sweep.json        hybrid load against genome size (Figure 2a; fits in Table 5)
   synthetic/loss_predictors.json   variance in hybrid loss explained by each distance (Figure 2b)
   synthetic/interventions.json     interventions on an isolated population (Figure 2c)
   populations/rii_trajectory.csv, populations/k_clusters_trajectory.csv
                                    isolation index and cluster count per checkpoint (Figure 3)
   repair/overclaims.csv            over-claimed repairs with cluster-bootstrap intervals (Figure 4)
   matrix_cells/, baselines/        per-task ALFWorld outcomes and costs (Figure 5)
-The ablation aggregates of Figure 6 are written below; the logs store only aggregates.
+The ablations are reported as a table in the paper (Table 3) and in the README.
 
 Outputs (vector PDF and PNG preview) in figures/:
-  synthetic_populations, population_isolation, repair_overclaims, model_exchange, ablations
+  synthetic_populations, population_isolation, repair_overclaims, model_exchange
 
 Every figure is laid out in absolute inches at the width at which the paper prints it
 (ACL text width 6.30 in, column width 3.03 in), so the type appears at its nominal size.
@@ -247,7 +247,7 @@ HARD = [("exp1_cell3_v17", "Positive control"),
         ("exp1_cell3_v18", "Mild evolution A"),
         ("exp1_cell3_v19", "Mild evolution B"),
         ("exp1_5_high_migration", "High migration"),
-        ("exp1_exp12", "Two-niche seed"),
+        ("exp1_exp12", "Two niches"),
         ("exp7c_uniform", "Uniform crossover")]
 
 
@@ -494,68 +494,9 @@ def fig_repair():
     cv.save("repair_overclaims")
 
 
-# ---------------------------------------------------------------- Figure 6: ablations
-def fig_ablation():
-    """Plan content and executor context as tiles on one colour scale; aggregates from the logs."""
-    cmap = LinearSegmentedColormap.from_list("c", ["#F6F9FC", "#CFE0F1", "#86B0DA", "#3A73AE"])
-    vmin, vmax = 50, 97
-    cv = Canvas(COL_W, 1.40)
-    yb, gh = 0.30, 0.88                     # common bottom and height of both tile grids
-    ty = yb + gh + 0.13
-
-    def tile(ax, x, y, v, best):
-        ax.add_patch(Rectangle((x - 0.5, y - 0.5), 1, 1, color=cmap((v - vmin) / (vmax - vmin)), lw=0))
-        ax.text(x, y, f"{v:.1f}", ha="center", va="center", fontsize=8.0,
-                color="white" if best else INK, fontweight="bold" if best else "normal")
-        if best:
-            ax.add_patch(Rectangle((x - 0.45, y - 0.45), 0.9, 0.9, fill=False, ec=CORAL, lw=1.3, zorder=4))
-
-    def clean(ax):
-        ax.grid(False)
-        ax.tick_params(length=0, pad=2.5)
-        for sp in ax.spines.values():
-            sp.set_visible(False)
-
-    # (a) plan content, one column of tiles
-    plan = [("No planner", 88.1), ("Empty plan", 87.4), ("Real plan", 94.1)]
-    ax = cv.ax(0.70, yb, 0.62, gh)
-    cv.title(0.02, ty, "a", "The plan")
-    for i, (lab, v) in enumerate(plan):
-        tile(ax, 0, i, v, lab == "Real plan")
-    for i in range(1, 3):
-        ax.axhline(i - 0.5, color="white", lw=1.5)
-    ax.set_xlim(-0.5, 0.5)
-    ax.set_ylim(2.5, -0.5)
-    ax.set_xticks([])
-    ax.set_yticks(range(3))
-    ax.set_yticklabels([p[0] for p in plan])
-    clean(ax)
-
-    # (b) executor context, 2x2 interaction grid
-    vals = np.array([[59.3, 60.0], [56.3, 87.4]])  # rows: history off/on; cols: full context off/on
-    ax = cv.ax(2.02, yb, 0.92, gh)
-    cv.title(1.56, ty, "b", "The context")
-    for i in range(2):
-        for j in range(2):
-            tile(ax, j, i, vals[i, j], (i, j) == (1, 1))
-    ax.axvline(0.5, color="white", lw=1.5)
-    ax.axhline(0.5, color="white", lw=1.5)
-    ax.set_xlim(-0.5, 1.5)
-    ax.set_ylim(1.5, -0.5)
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["off", "on"])
-    ax.set_yticks([0, 1])
-    ax.set_yticklabels(["off", "on"])
-    ax.set_xlabel("Full context", labelpad=2)
-    ax.set_ylabel("History", labelpad=2)
-    clean(ax)
-    cv.save("ablations")
-
-
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     fig_theory()
     fig_population()
     fig_model_exchange()
     fig_repair()
-    fig_ablation()
